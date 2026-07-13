@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zull Store</title>
+
+<style>
+#loading{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#050505;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#loading img{
+width:120px;
+height:120px;
+border-radius:50%;
+box-shadow:0 0 20px cyan;
+margin-bottom:20px;
+}
+
+#loading h1{
+color:#00eaff;
+margin:0;
+}
+
+#loading p{
+color:white;
+margin:10px;
+}
+
+.loader{
+width:45px;
+height:45px;
+border:5px solid #333;
+border-top:5px solid cyan;
+border-radius:50%;
+animation:putar 1s linear infinite;
+margin-top:20px;
+}
+
+@keyframes putar{
+100%{
+transform:rotate(360deg);
+}
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#050505;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:25px;
+    background:#111;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+}
+
+.logo img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #00eaff;
+    box-shadow:0 0 15px #00eaff;
+}
+
+h1{
+    color:#00eaff;
+    text-shadow:0 0 15px cyan;
+}
+
+.container{
+    padding:15px;
+}
+
+.card{
+    background:#151515;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+    border:1px solid #333;
+}
+
+h2{
+    color:#00eaff;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#222;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+}
+
+.price{
+    color:#00ff88;
+}
+
+input,select,button{
+    width:100%;
+    padding:13px;
+    margin-top:10px;
+    border-radius:10px;
+    border:0;
+}
+
+input,select{
+    background:#222;
+    color:white;
+}
+
+button{
+    background:#00eaff;
+    font-weight:bold;
+}
+
+#ml{
+    display:none;
+}
+
+#invoice{
+    display:none;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+  <div id="loading">
+
+<img src="https://i.ibb.co.com/93Z1MGvx/1002704981.jpg">
+
+<h1>Selamat Datang</h1>
+
+<p>Di Zull Store</p>
+
+<div class="loader"></div>
+
+</div>
+
+<header>
+
+<div class="logo">
+    <img src="https://i.ibb.co.com/93Z1MGvx/1002704981.jpg" alt="Zull Store">
+</div>
+
+<h1>ZULL STORE</h1>
+
+<p>Top Up FF & Mobile Legends</p>
+<p>Pastikan Untuk Selalu Teliti Dalam Pembelian Diamond Karena Jika Salah Input Admin Tidak Bertanggung Jawab</p>
+
+</header>
+
+
+<div class="container">
+  
+  <div class="card">
+
+<h2>🎮 Pilih Game</h2>
+
+<select id="game" onchange="ubahGame()">
+<option value="ff">Free Fire</option>
+<option value="ml">Mobile Legends</option>
+</select>
+
+</div>
+
+
+<div class="card">
+
+<h2>💎 Pilih Diamond</h2>
+
+
+<!-- FREE FIRE -->
+
+<div id="ml">
+
+
+<label class="item">
+<div>
+3 Diamond
+<br>
+<span class="price">Rp 1.300</span>
+</div>
+<input type="radio" name="dm" value="FF 3 Diamond - Rp 1.300">
+</label>
+
+
+<label class="item">
+<div>
+5 Diamond
+<br>
+<span class="price">Rp 1.700</span>
+</div>
+<input type="radio" name="dm" value="FF 5 Diamond - Rp 1.700">
+</label>
+
+
+<label class="item">
+<div>
+10 Diamond
+<br>
+<span class="price">Rp 2.330</span>
+</div>
+<input type="radio" name="dm" value="FF 10 Diamond - Rp 3.300">
+</label>
+
+
+<label class="item">
+<div>
+12 Diamond
+<br>
+<span class="price">Rp 3.3800</span>
+</div>
+<input type="radio" name="dm" value="FF 12 Diamond - Rp 3.800">
+</label>
+
+
+<label class="item">
+<div>
+36 Diamond
+<br>
+<span class="price">Rp 10.900</span>
+</div>
+<input type="radio" name="dm" value="FF 36 Diamond - Rp 10.900">
+</label>
+
+
+<label class="item">
+<div>
+44 Diamond
+<br>
+<span class="price">Rp 11.900</span>
+</div>
+<input type="radio" name="dm" value="FF 44 Diamond - Rp 11.900">
+</label>
+
+
+<label class="item">
+<div>
+74 Diamond
+<br>
+<span class="price">Rp 19.900</span>
+</div>
+<input type="radio" name="dm" value="FF 74 Diamond - Rp 19.900">
+</label>
+
+
+<label class="item">
+<div>
+100 Diamond
+<br>
+<span class="price">Rp 13.500</span>
+</div>
+<input type="radio" name="dm" value="FF 100 Diamond - Rp 13.500">
+</label>
+
+
+<label class="item">
+<div>
+140 Diamond
+<br>
+<span class="price">Rp 18.500</span>
+</div>
+<input type="radio" name="dm" value="FF 140 Diamond - Rp 18.500">
+</label>
+
+
+<label class="item">
+<div>
+170 Diamond
+<br>
+<span class="price">Rp 46.000</span>
+</div>
+<input type="radio" name="dm" value="FF 170 Diamond - Rp 46.000">
+</label>
+
+
+<label class="item">
+<div>
+222 Diamond
+<br>
+<span class="price">Rp 57.500</span>
+</div>
+<input type="radio" name="dm" value="FF 222 Diamond - Rp 57.500">
+</label>
+
+
+<label class="item">
+<div>
+568 Diamond
+<br>
+<span class="price">Rp 147.000</span>
+</div>
+<input type="radio" name="dm" value="FF 568 Diamond - Rp 147.000">
+</label>
+
+
+<label class="item">
+<div>
+966 Diamond
+<br>
+<span class="price">Rp 247.000</span>
+</div>
+<input type="radio" name="dm" value="FF 966 Diamond - Rp 247.000">
+</label>
+
+
+<label class="item">
+<div>
+2010 Diamond
+<br>
+<span class="price">Rp 492.000</span>
+</div>
+<input type="radio" name="dm" value="FF 2010 Diamond - Rp 492.000">
+</label>
+
+
+</div>
+
+
+
+<!-- MOBILE LEGENDS -->
+
+<div id="ff">
+
+
+<label class="item">
+<div>
+5 Diamond
+<br>
+<span class="price">Rp 1.600</span>
+</div>
+<input type="radio" name="dm" value="ML 5 Diamond - Rp 1.600">
+</label>
+
+
+<label class="item">
+<div>
+12 Diamond
+<br>
+<span class="price">Rp 3.800</span>
+</div>
+<input type="radio" name="dm" value="ML 12 Diamond - Rp 3.800">
+</label>
+
+
+<label class="item">
+<div>
+50 Diamond
+<br>
+<span class="price">Rp 7.000</span>
+</div>
+<input type="radio" name="dm" value="ML 50 Diamond - Rp 7.000">
+</label>
+
+
+<label class="item">
+<div>
+100 Diamond
+<br>
+<span class="price">Rp 13.000</span>
+</div>
+<input type="radio" name="dm" value="ML 100 Diamond - Rp 13.000">
+</label>
+
+
+<label class="item">
+<div>
+140 Diamond
+<br>
+<span class="price">Rp 18.000</span>
+</div>
+<input type="radio" name="dm" value="ML 140 Diamond - Rp 18.000">
+</label>
+
+
+<label class="item">
+<div>
+355 Diamond
+<br>
+<span class="price">Rp 45.000</span>
+</div>
+<input type="radio" name="dm" value="ML 355 Diamond - Rp 45.000">
+</label>
+
+
+<label class="item">
+<div>
+720 Diamond
+<br>
+<span class="price">Rp 90.000</span>
+</div>
+<input type="radio" name="dm" value="ML 720 Diamond - Rp 90.000">
+</label>
+
+
+<label class="item">
+<div>
+1080 Diamond
+<br>
+<span class="price">Rp 134.000</span>
+</div>
+<input type="radio" name="dm" value="ML 1080 Diamond - Rp 134.000">
+</label>
+
+
+</div>
+<!-- ================= LIST SUNTIK ================= -->  <div class="card">  <button class="btn-order"  
+onclick="toggleSuntik()">
+
+📋 List Suntik All Sosmed BY ZULL STORE
+
+</button>  <div id="listsuntik" style="display:none;margin-top:15px;">  <h3>📸 Followers Instagram</h3>  100 : 5K<br>
+150 : 8K<br>
+200 : 10K<br>
+250 : 12K<br>
+300 : 15K<br>
+600 : 23K<br>
+700 : 26K<br>
+800 : 29K<br>
+900 : 32K<br>
+1.000 : 35K
+
+<hr>  <h3>🎵 Followers TikTok</h3>  100 : 5K<br>
+150 : 8K<br>
+200 : 10K<br>
+250 : 12K<br>
+300 : 15K<br>
+600 : 23K<br>
+700 : 26K<br>
+800 : 29K<br>
+900 : 32K<br>
+1.000 : 35K
+
+<hr>  <h3>❤️ Like TikTok</h3>  250 : 3K<br>
+500 : 5K<br>
+1.000 : 9K<br>
+1.500 : 12K<br>
+2.000 : 15K
+
+<hr>  <h3>🇮🇩 Followers IG & TikTok Indonesia</h3>  <b>TikTok</b><br>
+
+100 : 18K<br>
+200 : 35K<br>
+300 : 50K<br>
+400 : 65K<br>
+500 : 80K
+
+<br><br>
+
+<b>Instagram</b><br>
+
+100 : 10K<br>
+200 : 19K<br>
+300 : 28K<br>
+400 : 38K<br>
+500 : 47K
+
+<hr>  <h3>👀 View TikTok</h3>  5.000 : 3K<br>
+10.000 : 4K<br>
+20.000 : 5K<br>
+30.000 : 6K<br>
+40.000 : 7K<br>
+50.000 : 8K
+
+<hr>  <h3>👀 View Instagram</h3>  1.500 : 3K<br>
+2.000 : 4K<br>
+3.000 : 5K<br>
+10.000 : 15K<br>
+15.000 : 20K<br>
+25.000 : 25K
+
+<hr>  <h3>❤️ Like Instagram</h3>  250 : 3K<br>
+500 : 5K<br>
+800 : 8K<br>
+1.000 : 9K<br>
+1.500 : 12K<br>
+2.000 : 15K
+
+<hr>  <h3>🎵 Gabungan Like + View TikTok</h3>  150 Like + 2.000 View : 3K<br>
+250 Like + 3.000 View : 4K<br>
+500 Like + 5.000 View : 6K<br>
+800 Like + 8.000 View : 8K<br>
+1.000 Like + 10.000 View : 10K<br>
+1.250 Like + 15.000 View : 13K<br>
+1.500 Like + 20.000 View : 15K<br>
+2.000 Like + 25.000 View : 18K<br>
+2.500 Like + 30.000 View : 23K<br>
+3.000 Like + 50.000 View : 25K
+
+<hr>  <h3>💬 Saluran WhatsApp</h3>  100 : 7K<br>
+200 : 14K<br>
+300 : 20K<br>
+400 : 26K<br>
+500 : 32K<br>
+600 : 38K<br>
+700 : 44K<br>
+800 : 50K<br>
+900 : 55K<br>
+1.000 : 60K
+
+<hr>  <h3>🎓 Mursun (Murid Suntik)</h3>  5K : Web<br>
+10K : Web + Tutor<br>
+15K : Web + Tutor + Grup<br>
+20K : VIP
+
+<hr>  <h3>💳 Pembayaran</h3>  BEBAS
+
+<hr>  <h3>⚠️ Perhatian</h3>  Kalau suntik Like kirim link video.<br>
+Kalau suntik Followers kirim link profil.<br>
+100% TANPA harus kirim akun.
+
+<hr>  📞 082283824450<br>
+
+📷 Instagram : @zull_storereal
+
+<h3>🛒 Order Suntik Sosmed</h3>
+
+<input 
+id="namaSuntik" 
+placeholder="Mau suntik apa? (Contoh: Followers Instagram)">
+
+
+<input 
+id="jumlahSuntik" 
+placeholder="Jumlah (Contoh: 1000)">
+
+
+<input 
+id="linkSuntik" 
+placeholder="Masukkan link akun/video">
+
+
+<button onclick="orderSuntik()">
+🛒 ORDER SUNTIK
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>👤 Data Akun</h2>
+
+<input id="idgame" placeholder="ID Game">
+
+<input id="server" value="🇮🇩 Indonesia" readonly>
+
+<select id="pay">
+<option>QRIS</option>
+<option>DANA</option>
+<option>Bank</option>
+</select>
+
+
+<button onclick="order()">
+CHECKOUT
+</button>
+
+<button onclick="window.open('https://wa.me/6282283824450')">
+💬 WhatsApp CS
+</button>
+
+<button onclick="window.open('https://t.me/zullstorereal')">
+📩 Telegram CS
+</button>
+
+</div>
+
+
+
+<div class="card" id="invoice">
+
+<h2>🧾 Invoice Order</h2>
+
+<p id="hasil"></p>
+
+
+<h3>💳 Pembayaran</h3>
+
+<p>
+Silakan lakukan pembayaran terlebih dahulu.
+</p>
+
+<button onclick="sudahBayar()">
+✅ Saya Sudah Bayar
+</button>
+
+
+<button id="btnKirim" onclick="kirim()" style="display:none;">
+📲 Kirim WhatsApp
+</button>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<footer>
+© 2026 Zull Store Ganteng
+
+<script>
+
+let pembayaranLunas = false;
+
+
+function sudahBayar(){
+
+pembayaranLunas = true;
+
+alert("Pembayaran dikonfirmasi, silakan kirim order");
+
+document.getElementById("btnKirim").style.display="block";
+
+}
+
+
+function kirim(){
+
+if(pembayaranLunas == false){
+
+alert("Silakan bayar terlebih dahulu");
+
+return;
+
+}
+
+
+let text =
+`Halo Zull Store 👋
+
+Saya mau order:
+
+Game : ${data.game}
+Diamond : ${data.dm}
+ID : ${data.id}
+Server : ${data.server}
+Pembayaran : ${data.pay}`;
+
+
+window.open(
+"https://wa.me/6282283824450?text="+encodeURIComponent(text)
+);
+
+}
+
+function orderSuntik(){
+
+let nama = document.getElementById("namaSuntik").value;
+let jumlah = document.getElementById("jumlahSuntik").value;
+let link = document.getElementById("linkSuntik").value;
+
+
+if(nama==""){
+alert("Isi layanan suntik dulu");
+return;
+}
+
+if(jumlah==""){
+alert("Isi jumlah dulu");
+return;
+}
+
+if(link==""){
+alert("Masukkan link dulu");
+return;
+}
+
+
+let pesan =
+`Halo Zull Store 👋
+
+Saya mau order Suntik Sosmed:
+
+Layanan:
+${nama}
+
+Jumlah:
+${jumlah}
+
+Link:
+${link}
+
+Mohon diproses 🙏`;
+
+
+window.open(
+"https://wa.me/6282283824450?text="+encodeURIComponent(pesan)
+);
+
+}
+
+function toggleSuntik(){
+let x=document.getElementById("listsuntik");
+
+if(x.style.display=="none"){
+x.style.display="block";
+}else{
+x.style.display="none";
+}
+}
+
+let data={};
+
+
+function ubahGame(){
+
+let game=document.getElementById("game").value;
+
+if(game=="ff"){
+
+document.getElementById("ff").style.display="block";
+document.getElementById("ml").style.display="none";
+
+}
+
+else{
+
+document.getElementById("ff").style.display="none";
+document.getElementById("ml").style.display="block";
+
+}
+
+}
+
+
+
+function order(){
+
+let dm=document.querySelector('input[name="dm"]:checked');
+
+
+if(!dm){
+
+alert("Pilih diamond dulu");
+
+return;
+
+}
+
+
+data.game=document.getElementById("game").value;
+data.dm=dm.value;
+data.id=document.getElementById("idgame").value;
+data.server=document.getElementById("server").value;
+data.pay=document.getElementById("pay").value;
+
+
+
+document.getElementById("hasil").innerHTML=
+
+`
+Game : ${data.game}<br>
+Diamond : ${data.dm}<br>
+ID : ${data.id}<br>
+Server : ${data.server}<br>
+Pembayaran : ${data.pay}
+`;
+
+
+document.getElementById("invoice").style.display="block";
+
+
+}
+
+
+
+
+function kirim(){
+
+
+let text=
+
+`Halo Zull Store yang ganteng melebihi indah nya dunia
+
+Saya mau order ganteng:
+
+Game : ${data.game}
+Diamond : ${data.dm}
+ID : ${data.id}
+Server : ${data.server}
+Pembayaran : ${data.pay}`;
+
+
+
+window.open(
+
+"https://wa.me/6282283824450?text="+encodeURIComponent(text)
+
+);
+
+
+}
+
+setTimeout(function(){
+
+document.getElementById("loading").style.display="none";
+
+},2500);
+</script>
+
+
+</body>
+</html>
